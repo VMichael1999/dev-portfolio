@@ -2,63 +2,86 @@ export interface ContactInfo {
   phone: string
   email: string
   location: string
+  cvUrl: string
 }
 
 export interface OnlineProfile {
   label: string
   url: string
-  icon: 'linkedin' | 'github'
 }
 
-export interface Education {
-  degree: string
-  institution: string
-  period: string
+export interface Screenshot {
+  src: string
+  alt: string
 }
 
-export interface Language {
+/** Colores del panel de una app, tomados de su propia interfaz. */
+export interface AppPalette {
+  background: string
+  text: string
+  muted: string
+}
+
+export interface AppProject {
+  id: string
   name: string
-  level: string
+  tagline: string
+  description: string
+  /** Aclaración honesta sobre el estado de la app. */
+  note?: string
+  stack: string[]
+  repoUrl: string
+  /** Texto del enlace cuando el repo no es el código de lo que se muestra. */
+  repoLabel?: string
+  palette: AppPalette
+  heroShot: Screenshot
+  shots: Screenshot[]
+  featured: boolean
 }
 
-export interface SkillGroup {
-  category: string
-  icon: 'mobile' | 'architecture' | 'payments' | 'tools' | 'frontend' | 'backend' | 'globe'
-  items: string[]
+export interface OpenSourcePackage {
+  name: string
+  registry: 'pub.dev' | 'npm'
+  description: string
+  platform: string
+  pubPoints?: string
+  monthlyDownloads: number
+  url: string
+  thumbnail: string
 }
 
 export interface ExperienceItem {
   role: string
   company: string
-  period: string
-  description: string
-  tags: string[]
+  client?: string
+  start: string
+  end: string
+  /** Trabajo hecho a la vez que el anterior de la lista: se dibuja como ramal. */
+  parallelTo?: string
+  highlights: string[]
 }
 
-export interface Specialty {
-  icon: 'mobile' | 'layers' | 'card' | 'team'
-  title: string
-  description: string
+export interface StackGroup {
+  category: string
+  items: string[]
 }
 
 export interface NavItem {
+  id: string
   label: string
-  href: string
 }
 
 export interface PortfolioData {
   name: string
-  firstName: string
-  lastName: string
-  title: string
-  terminalSummary: string
+  headline: string
+  intro: string
+  portrait: string
   contact: ContactInfo
   profiles: OnlineProfile[]
-  education: Education[]
-  languages: Language[]
-  skillGroups: SkillGroup[]
-  fullSummary: string
+  apps: AppProject[]
+  packages: OpenSourcePackage[]
+  packagesMeasuredOn: string
   experience: ExperienceItem[]
+  stack: StackGroup[]
   nav: NavItem[]
-  specialties: Specialty[]
 }

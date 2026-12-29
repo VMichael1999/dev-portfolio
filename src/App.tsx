@@ -1,52 +1,44 @@
 import { portfolioData } from '@/data/portfolio.data'
 import { useScrollSpy } from '@/hooks/useScrollSpy'
-import { Navigation } from '@/components/Navigation/Navigation'
+import { Header } from '@/components/Navigation/Header'
+import { Island } from '@/components/Navigation/Island'
 import { Hero } from '@/components/Hero/Hero'
-import { About } from '@/components/About/About'
+import { Apps } from '@/components/Apps/Apps'
+import { Packages } from '@/components/Packages/Packages'
 import { Experience } from '@/components/Experience/Experience'
-import { Skills } from '@/components/Skills/Skills'
-import { Education } from '@/components/Education/Education'
+import { Stack } from '@/components/Stack/Stack'
 import { Contact } from '@/components/Contact/Contact'
 
-const SECTION_IDS = ['inicio', 'sobre-mi', 'experiencia', 'skills', 'educacion', 'contacto']
+const SECTION_IDS = portfolioData.nav.map((item) => item.id)
 
 export function App() {
   const activeId = useScrollSpy(SECTION_IDS)
+  const { name, headline, intro, portrait, contact, profiles, apps, packages } = portfolioData
 
   return (
-    <div style={{ background: 'var(--bg)', color: 'var(--text)', minHeight: '100vh' }}>
-      <Navigation items={portfolioData.nav} activeId={activeId} />
-
-      <main>
+    <>
+      <a href="#contenido" className="skip-link">
+        Saltar al contenido
+      </a>
+      <Header name={name} />
+      <Island items={portfolioData.nav} activeId={activeId} />
+      <main id="contenido" tabIndex={-1}>
         <Hero
-          firstName={portfolioData.firstName}
-          lastName={portfolioData.lastName}
-          terminalSummary={portfolioData.terminalSummary}
-          contact={portfolioData.contact}
-          profiles={portfolioData.profiles}
+          location={contact.location}
+          headline={headline}
+          intro={intro}
+          portrait={portrait}
+          email={contact.email}
+          cvUrl={contact.cvUrl}
+          apps={apps}
         />
-        <About
-          contact={portfolioData.contact}
-          languages={portfolioData.languages}
-          education={portfolioData.education}
-          specialties={portfolioData.specialties}
-        />
+        <Apps apps={apps} />
+        <Packages packages={packages} measuredOn={portfolioData.packagesMeasuredOn} />
         <Experience items={portfolioData.experience} />
-        <Skills groups={portfolioData.skillGroups} />
-        <Education items={portfolioData.education} languages={portfolioData.languages} />
-        <Contact contact={portfolioData.contact} profiles={portfolioData.profiles} />
+        <Stack groups={portfolioData.stack} />
+        <Contact contact={contact} profiles={profiles} />
       </main>
-
-      <footer
-        className="py-8 text-center font-mono text-xs"
-        style={{
-          borderTop: '1px solid var(--border)',
-          color: 'var(--text-muted)',
-        }}
-      >
-        © {new Date().getFullYear()} {portfolioData.name} · Hecho con React + TypeScript
-      </footer>
-    </div>
+    </>
   )
 }
 

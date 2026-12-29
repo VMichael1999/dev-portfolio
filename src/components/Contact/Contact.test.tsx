@@ -1,43 +1,37 @@
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import { Contact } from './Contact'
-import type { ContactInfo, OnlineProfile } from '@/types/portfolio.types'
 
-const mockContact: ContactInfo = {
-  phone: '929 760 277',
-  email: 'vmmichael6@gmail.com',
+const contact = {
+  phone: '+51 900 000 000',
+  email: 'hola@ejemplo.pe',
   location: 'Lima, Perú',
+  cvUrl: '/cv/ejemplo.pdf',
 }
 
-const mockProfiles: OnlineProfile[] = [
-  { label: 'github.com/Michaelabx01', url: 'https://github.com/Michaelabx01', icon: 'github' },
-  { label: 'linkedin.com/in/michael', url: 'https://linkedin.com/in/michael', icon: 'linkedin' },
-]
-
 describe('Contact', () => {
-  it('renders phone number', () => {
-    render(<Contact contact={mockContact} profiles={mockProfiles} />)
-    expect(screen.getByText('929 760 277')).toBeInTheDocument()
+  it('enlaza el correo y el teléfono', () => {
+    render(<Contact contact={contact} profiles={[]} />)
+    expect(screen.getByRole('link', { name: contact.email })).toHaveAttribute('href', 'mailto:hola@ejemplo.pe')
+    expect(screen.getByRole('link', { name: contact.phone })).toHaveAttribute('href', 'tel:+51900000000')
   })
 
-  it('renders email', () => {
-    render(<Contact contact={mockContact} profiles={mockProfiles} />)
-    expect(screen.getByText('vmmichael6@gmail.com')).toBeInTheDocument()
+  it('copia el correo y lo confirma', async () => {
+    const user = userEvent.setup()
+    render(<Contact contact={contact} profiles={[]} />)
+    await user.click(screen.getByRole('button', { name: 'Copiar correo' }))
+
+    expect(await navigator.clipboard.readText()).toBe(contact.email)
+    expect(screen.getByRole('button', { name: 'Correo copiado' })).toBeInTheDocument()
   })
 
-  it('renders location', () => {
-    render(<Contact contact={mockContact} profiles={mockProfiles} />)
-    expect(screen.getByText('Lima, Perú')).toBeInTheDocument()
-  })
+  it('avisa si el navegador no deja copiar', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValueOnce(new Error('denegado'))
+    render(<Contact contact={contact} profiles={[]} />)
+    await user.click(screen.getByRole('button', { name: 'Copiar correo' }))
 
-  it('renders profile link labels', () => {
-    render(<Contact contact={mockContact} profiles={mockProfiles} />)
-    expect(screen.getByText('github.com/Michaelabx01')).toBeInTheDocument()
-    expect(screen.getByText('linkedin.com/in/michael')).toBeInTheDocument()
-  })
-
-  it('renders the section with id "contacto"', () => {
-    const { container } = render(<Contact contact={mockContact} profiles={mockProfiles} />)
-    expect(container.querySelector('#contacto')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'No se pudo copiar' })).toBeInTheDocument()
   })
 })

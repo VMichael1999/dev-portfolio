@@ -1,6 +1,6 @@
-import { SectionHeader } from '@/components/ui'
-import { ExperienceCard } from './ExperienceCard'
+import { SectionHeading } from '@/components/ui'
 import type { ExperienceItem } from '@/types/portfolio.types'
+import { Stop } from './Stop'
 
 interface ExperienceProps {
   items: ExperienceItem[]
@@ -8,15 +8,13 @@ interface ExperienceProps {
 
 export function Experience({ items }: ExperienceProps) {
   return (
-    <section id="experiencia" style={{ padding: '5rem 24px' }}>
-      <div className="mx-auto max-w-4xl">
-        <SectionHeader subtitle="// Trayectoria" title="Experiencia Profesional" />
-        <div className="space-y-5">
-          {items.map((item, idx) => (
-            <ExperienceCard key={idx} item={item} />
-          ))}
-        </div>
-      </div>
+    <section id="experiencia" aria-labelledby="experiencia-titulo" className="shell section">
+      <SectionHeading id="experiencia-titulo" title="Trayectoria" lead="De configurar los GPS de los buses a programar las apps que los usan." />
+      <ol className="route">
+        {items.map((item) => (
+          <Stop key={`${item.company}-${item.start}`} item={item} />
+        ))}
+      </ol>
     </section>
   )
 }

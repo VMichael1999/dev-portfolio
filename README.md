@@ -1,46 +1,30 @@
-# Michael Valdiviezo — Portafolio
+# Portafolio de Michael Valdiviezo
 
-```dart
-void main() {
-  runApp(Portfolio(
-    dev: 'Michael Valdiviezo',
-    stack: ['Flutter', 'Kotlin', 'Swift', 'React'],
-    focus: 'Mobile · Clean Architecture · Pagos Digitales',
-  ));
-}
-```
+Sitio personal: apps propias, paquetes open source y trayectoria.
+Publicado en [dev-portfolio-two-gamma.vercel.app](https://dev-portfolio-two-gamma.vercel.app).
 
-Portafolio personal construido con **React + TypeScript + Tailwind CSS**. Diseño terminal-style con arquitectura limpia, sin hardcoding y con pruebas unitarias.
+React 19, TypeScript, Tailwind CSS 4, Vite 8 y Vitest.
 
----
+## Actualizar el contenido
 
-## Stack
+Todo el texto sale de [`src/data/portfolio.data.ts`](src/data/portfolio.data.ts):
 
-| Capa | Tecnología |
-|------|-----------|
-| UI | React 19 · TypeScript · Tailwind CSS v4 |
-| Build | Vite 8 |
-| Tests | Vitest 4 · React Testing Library |
-| Fuentes | JetBrains Mono · Inter |
+| Qué cambia | Dónde |
+|---|---|
+| Una app nueva | `apps`, con sus capturas en `public/apps/` (WebP, 520 px de ancho) |
+| Un paquete o sus descargas | `packages` y la fecha en `packagesMeasuredOn` |
+| Un trabajo | `experience`; `parallelTo` lo dibuja como ramal |
+| El CV | Reemplazar `public/cv/Michael-Valdiviezo-CV.pdf` |
 
-## Arquitectura
+`featured: true` da a una app el panel ancho con tres capturas; las demás usan una.
+Las pruebas fallan si un dato apunta a una imagen que no existe.
 
-```
-src/
-├── types/          # Contratos (interfaces)
-├── data/           # Única fuente de verdad — portfolio.data.ts
-├── components/
-│   ├── ui/         # Primitivos reutilizables (TerminalWindow, SectionHeader)
-│   ├── Hero/
-│   ├── About/
-│   ├── Experience/
-│   ├── Skills/
-│   ├── Education/
-│   └── Contact/
-└── App.tsx
-```
+## Diseño
 
-> Para actualizar el CV basta editar `src/data/portfolio.data.ts`.
+- **Colores y tipografía:** tokens al inicio de `src/index.css`, con tema claro y oscuro. La base es neutra porque cada panel toma la paleta de su app.
+- **Isla de navegación:** arriba en escritorio; en el teléfono, abajo y expandible.
+- **Trayectoria:** una línea con estaciones; los trabajos simultáneos salen como ramal.
+- **Accesibilidad:** contraste AA, foco visible, navegación por teclado y `prefers-reduced-motion`.
 
 ## Desarrollo
 
@@ -50,12 +34,7 @@ npm run dev
 ```
 
 ```bash
-npm test          # unit tests
-npm run build     # producción
+npm test
+npm run lint
+npm run build
 ```
-
-## Contacto
-
-- **Email** vmmichael6@gmail.com
-- **LinkedIn** [michael-valdiviezo-maza](https://www.linkedin.com/in/michael-valdiviezo-maza-143807298/)
-- **GitHub** [VMichael1999](https://github.com/VMichael1999)
