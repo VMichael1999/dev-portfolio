@@ -1,18 +1,23 @@
 import { SectionHeading } from '@/components/ui'
 import type { OpenSourcePackage } from '@/types/portfolio.types'
 
+/** Redondea hacia abajo: «+1,700» sigue siendo cierto aunque el número crezca. */
+const atLeast = (value: number, step: number) => (Math.floor(value / step) * step).toLocaleString('es-PE')
+
 interface PackagesProps {
   packages: OpenSourcePackage[]
   measuredOn: string
 }
 
 export function Packages({ packages, measuredOn }: PackagesProps) {
+  const total = packages.reduce((sum, item) => sum + item.totalDownloads, 0)
+
   return (
     <section id="open-source" aria-labelledby="open-source-titulo" className="shell section">
       <SectionHeading
         id="open-source-titulo"
         title="Paquetes que otros instalan"
-        lead="Código abierto en pub.dev y npm, para Flutter y para React Native."
+        lead={`Código abierto en pub.dev y npm, para Flutter y React Native. Juntos pasan las ${atLeast(total, 1000)} descargas.`}
       />
       <ul className="border-t border-line">
         {packages.map((item) => (
@@ -36,8 +41,8 @@ export function Packages({ packages, measuredOn }: PackagesProps) {
             </div>
             <dl className="package-stats">
               <div>
-                <dt>Descargas al mes</dt>
-                <dd>{item.monthlyDownloads}</dd>
+                <dt>Descargas totales</dt>
+                <dd>+{atLeast(item.totalDownloads, 100)}</dd>
               </div>
               <div>
                 <dt>{item.pubPoints ? 'Puntos pub.dev' : 'Publicado en'}</dt>
@@ -47,7 +52,7 @@ export function Packages({ packages, measuredOn }: PackagesProps) {
           </li>
         ))}
       </ul>
-      <p className="mt-4 text-sm text-ink-soft">Descargas de los últimos 30 días, consultadas el {measuredOn}.</p>
+      <p className="mt-4 text-sm text-ink-soft">Según npm y pub.dev al {measuredOn}. pub.dev solo muestra las descargas del último año.</p>
     </section>
   )
 }

@@ -45,7 +45,8 @@ export interface OpenSourcePackage {
   description: string
   platform: string
   pubPoints?: string
-  monthlyDownloads: number
+  /** npm: desde que se publicó. pub.dev: último año, que es lo que muestra en su gráfico. */
+  totalDownloads: number
   url: string
   thumbnail: string
 }
